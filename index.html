@@ -7,22 +7,18 @@
     <title>Home</title>
     <script src="api.js"></script>
     <script type="module" src="./suggestions.js"></script>
-    <!-- WE NEED TO REMOVE THESE SCRIPT REFERENCES BECAUSE THE BROWSER CANNOT LOAD MODULES DIRECTLY FROM LOCAL FILES -->
 </head>
 
 <body>
 
-<div id = "suggestions">
-	<input id = "searchName" type = "text" size="17" placeholder="Search That Pokémon!">  
-	<button onclick="fetchData()">Fetch</button><br>
-    <!--BROWSER CANNOT LOAD MODULES DIRECTLY FROM LOCAL FILES-->
-</div>
+    <div id = "suggestions">
+        <input id = "searchName" type = "text" size="17" placeholder="Search That Pokémon!">  
+        <button onclick="fetchData()">Fetch</button><br>
+    </div>
 
-<link rel="stylesheet" href="jquery/jquery-ui.min.css">
-<script src="jquery/external/jquery/jquery.js"></script>
-<script src="jquery/jquery-ui.min.js"></script>
-
-
+    <link rel="stylesheet" href="jquery/jquery-ui.min.css">
+    <script src="jquery/external/jquery/jquery.js"></script>
+    <script src="jquery/jquery-ui.min.js"></script>
 
     <img src="" alt="sprite" id="sprite" style="display: none">
 
