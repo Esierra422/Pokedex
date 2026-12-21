@@ -1,10 +1,10 @@
-import readAndWrite from 'api.js'
+import {readAndWrite} from './csvScript.js'
 
-const collection = readAndWrite();
+const collection = await readAndWrite();
 
         //jquery suggestion feature
-        $( function() {
-            var availableTags = collection;
+        $( async function() {
+            var availableTags = await collection;
             $( "#searchName" ).autocomplete({
             source: availableTags
             });

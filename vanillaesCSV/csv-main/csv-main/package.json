@@ -1,0 +1,53 @@
+{
+  "name": "@vanillaes/csv",
+  "version": "4.1.3",
+  "description": "A modern, fast, RFC 4180 compliant parser for JS",
+  "keywords": [
+    "esm",
+    "esmodule",
+    "csv",
+    "csv-parser",
+    "rfc4180"
+  ],
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Evan Plaice",
+      "email": "evan.plaice@gmail.com",
+      "url": "http://evanplaice.com"
+    },
+    {
+      "name": "Colton Ehrman",
+      "email": "coltonje95@gmail.com",
+      "url": "http://coltonehrman.com"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vanillaes/csv.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts",
+      "browser": "./src/index.min.js"
+    }
+  },
+  "scripts": {
+    "test": "tape-es",
+    "lint": "es lint",
+    "type": "es type",
+    "build": "npm run build:min && npm run build:typings",
+    "build:min": "es minify",
+    "build:typings": "es typings",
+    "clean": "es clean --minify --typings",
+    "preview": "es preview",
+    "preversion": "npm test && npm run lint && npm run type",
+    "version": "npm run clean && npm run build && git add --ignore-errors **/*.d.ts **/*.min.js",
+    "postversion": "git push --follow-tags"
+  },
+  "devDependencies": {
+    "@vanillaes/esmtk": "^2.5.0"
+  }
+}

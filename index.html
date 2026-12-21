@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <script src="api.js"></script>
-    <script src="fileio.js" type = "module"></script>
+    <script type="module" src="./suggestions.js"></script>
+    <!-- WE NEED TO REMOVE THESE SCRIPT REFERENCES BECAUSE THE BROWSER CANNOT LOAD MODULES DIRECTLY FROM LOCAL FILES -->
 </head>
 
 <body>
@@ -14,6 +15,7 @@
 <div id = "suggestions">
 	<input id = "searchName" type = "text" size="17" placeholder="Search That Pokémon!">  
 	<button onclick="fetchData()">Fetch</button><br>
+    <!--BROWSER CANNOT LOAD MODULES DIRECTLY FROM LOCAL FILES-->
 </div>
 
 <link rel="stylesheet" href="jquery/jquery-ui.min.css">
