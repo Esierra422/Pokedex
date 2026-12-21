@@ -1,4 +1,5 @@
-
+import fs from 'fs/promises'
+import {parse} from '@vanillaes/csv'
 
 async function fetchData(request){
     try{
@@ -40,3 +41,44 @@ async function fetchData(request){
         console.error(error);
     }
 }
+
+export async function readAndWrite() {
+    try {
+        //access file (creates one if DNE)
+        let fileHandler = await fs.open('suggestions.txt', 'w');
+
+        //get data from csv
+        const data = await fs.readFile('./names.csv', 'utf8');
+        const array = parse(data);
+        //console.log(array);
+ 
+        //clean data and prepare for 2nd pass
+        for (let i = 1; i < array.length; i++){
+            let value = `${array[i][1]}\n`;
+            await fileHandler.write(value);
+        }
+
+        //get data from txt
+        const data2 = await fs.readFile('./suggestions.txt', 'utf8');
+        const array2 = parse(data2);
+        //console.log(array2);
+        return array2;
+
+    } catch (err) {
+        console.error('error:', err);
+    }
+}
+
+
+//parse the names.csv file and put names in one variable string. Then use parse() from '@vanillaes/csv' to convert it into an array of arrays.
+
+/*
+plan for autocorrect
+1) get the names of EVERY POKEMON
+2) keep them locally saved on a file
+3) autocorrect searches through list to identify pokemon being typed
+
+lazy matching 
+
+autocorrect
+*/

@@ -1,21 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <script src="javascript.js" defer></script>
+    <script src="api.js"></script>
+    <script src="fileio.js" type = "module"></script>
 </head>
+
 <body>
 
+<div id = "suggestions">
 	<input id = "searchName" type = "text" size="17" placeholder="Search That Pokémon!">  
 	<button onclick="fetchData()">Fetch</button><br>
+</div>
+
+<link rel="stylesheet" href="jquery/jquery-ui.min.css">
+<script src="jquery/external/jquery/jquery.js"></script>
+<script src="jquery/jquery-ui.min.js"></script>
+
+
 
     <img src="" alt="sprite" id="sprite" style="display: none">
 
     <p id="name"></p>
     <p id="id"></p>
     <p id="types"></p>
-</form>
+
 </body>
+
 </html>
+
