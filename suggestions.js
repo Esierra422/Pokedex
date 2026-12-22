@@ -6,6 +6,7 @@ import {array} from './names.js';
         //jquery suggestion feature
         $( async function() {
             var availableTags = await array;
+            //TODO: Eventually replace with the ability to scroll through the suggestions
             $( "#searchName" ).autocomplete({
                 source: function(request, response) {
                     var results = $.ui.autocomplete.filter(availableTags, request.term);
