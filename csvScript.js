@@ -1,4 +1,4 @@
-import {parse} from './vanillaesCSV/src/index.js'
+import {parse} from '@vanillaes/csv'
 
 export async function readAndWrite() {
     try {
