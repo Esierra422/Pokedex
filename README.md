@@ -1,10 +1,14 @@
 # Pokedex
-You can search for any pokemon species and it gives you some basic information.
-Search suggestions are also working.
+A simple app that lets you search for any Pokemon species and its evolution line. I wanted to get comfortable with JavaScript and API handling, so I made this app to learn more about the language and APIs.
 
+## Tools
+Written in **Javascript**, **HTML/CSS**, and powered by **Node.js**. 
 
-# ROADMAP
+Data provided by the **PokeAPI** resource. 
 
--Obtain metadata on pokemon evolutions and display evolution line (picture, number, and name)
--Style pages to make info look nice
--(home page is a search bar) -> looking up a name takes you to that pokemons page & evolution line
+**QueryJS** for search suggestions. 
+
+Deployed with **Github Pages**.
+
+# TODO
+- Make a random Pokemon generator button
