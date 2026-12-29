@@ -1,12 +1,11 @@
 /*
 DISCLAIMER
-THE CSS FILES, AND ONLY THE CSS FILES, IN THIS PROJECT (INCLUDING THIS ONE) ARE AI ASSISTED. 
-I DO NOT LIKE FRONTEND DEVELOPMENT. I DO NOT WANT TO WORK IN FRONTEND DEVELOPMENT.
+THE CSS FILES, AND ONLY THE CSS FILES, IN THIS PROJECT (INCLUDING THIS ONE) ARE AI ASSISTED.
 :)
 */
 
 @import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
-@import url("style.css"); /* layout comes from your simple theme */
+@import url("style.css");
 
 body {
     min-height: 100vh;

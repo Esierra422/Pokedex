@@ -2,7 +2,6 @@ let evolutionContainer;
 //gets pokemon and their evolutions
 async function fetchPokemon(name = null){
     try{
-
         let searchName;
         if (name != null){
             searchName = name;
@@ -38,6 +37,14 @@ async function fetchPokemon(name = null){
         displayTypes.textContent = creatureTypes
         .map(type => type.type.name)
         .join(" ");
+
+        //cries
+        const sound = data.cries.latest;
+        if (sound){
+            const audio = new Audio(sound);
+            audio.volume = 0.5;
+            audio.play();
+        }
 
         console.log(`Fetched ${data.name}'s info.`);
 
@@ -147,17 +154,25 @@ async function fetchEvolutionsHelper(evoChain){
     }
 }
 
+//random number generator to make a random id between [1,1025].
+function getRandomInt(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
+}
 
+//generates a random id that matches a pokemon name, searches for it, and displays it in the pokeAPI.
+async function fetchRandom(){
 
-//parse the names.csv file and put names in one variable string. Then use parse() from '@vanillaes/csv' to convert it into an array of arrays.
+    try{
+        //generate a number
+        const randomID = await getRandomInt(1,1026);
 
-/*
-plan for autocorrect
-1) get the names of EVERY POKEMON
-2) keep them locally saved on a file
-3) autocorrect searches through list to identify pokemon being typed
+        await fetchPokemon(randomID);
+    }
 
-lazy matching 
+    catch(error){
+        console.error(error);
+    }
 
-autocorrect
-*/
+}
