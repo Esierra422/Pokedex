@@ -6,7 +6,7 @@ async function fetchPokemon(name = null){
         if (name != null){
             searchName = name;
         } else {
-            searchName = document.getElementById("searchName").value.toLowerCase();
+            searchName = await document.getElementById("searchName").value.toLowerCase();
         }
         //get pokemon json file and print it out
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchName}`);
@@ -14,14 +14,14 @@ async function fetchPokemon(name = null){
         console.log(data);
 
         //sprite
-        const sprite = data.sprites.front_default;
+        const sprite = await data.sprites.front_default;
         const imgElement = document.getElementById("sprite");
         imgElement.src = sprite;
         imgElement.style.display = "block";
 
         //name
         const displayName = document.getElementById("name");
-        displayName.textContent = data.name;
+        displayName.textContent = await data.name;
 
         //id
         const displayID = document.getElementById("id");
@@ -33,13 +33,13 @@ async function fetchPokemon(name = null){
 
         //creature types
         const displayTypes = document.getElementById("types");        
-        let creatureTypes = data.types;
-        displayTypes.textContent = creatureTypes
+        let creatureTypes = await data.types;
+        displayTypes.textContent = await creatureTypes
         .map(type => type.type.name)
         .join(" ");
 
         //cries
-        const sound = data.cries.latest;
+        const sound = await data.cries.latest;
         if (sound){
             const audio = new Audio(sound);
             audio.volume = 0.5;
@@ -96,7 +96,7 @@ async function fetchEvolutions(ID){
 
         } while (!!evoData && evoData.hasOwnProperty('evolves_to'));
 
-        let finalChain = await evoChain;
+        let finalChain = evoChain;
 
         console.log(finalChain);
         fetchEvolutionsHelper(finalChain);
@@ -111,7 +111,7 @@ async function fetchEvolutions(ID){
 async function fetchEvolutionsHelper(evoChain){
     try{
         //1. create evolution elements in html
-        evolutionContainer = await document.getElementById("evolutionChain");
+        evolutionContainer = document.getElementById("evolutionChain");
 
         if (evoChain.length > 1){
                     //2. make API calls to fetch pokemon data for each pokeDiv
