@@ -1,4 +1,4 @@
-import {array} from './names.js';
+import {array} from '../namesData/names.js';
 //import {readAndWrite} from './csvScript.js'
 
 //const collection = await readAndWrite();
