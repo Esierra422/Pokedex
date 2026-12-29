@@ -43,7 +43,7 @@ async function fetchPokemon(name = null){
 
         //get evolutions
         let evolutions = await fetchEvolutions(data.id.toString());
-        fetchEvolutionsHelper(evolutions);
+        await fetchEvolutionsHelper(evolutions);
         evolutionContainer.innerHTML = "";
       }
 

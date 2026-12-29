@@ -1,0 +1,171 @@
+/*
+DISCLAIMER
+THE CSS FILES, AND ONLY THE CSS FILES, IN THIS PROJECT (INCLUDING THIS ONE) ARE AI ASSISTED. 
+I DO NOT LIKE FRONTEND DEVELOPMENT. I DO NOT WANT TO WORK IN FRONTEND DEVELOPMENT.
+:)
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 100px 16px 32px;
+    background: #e9ecef;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* sprite on the left, info on the right, evolutions underneath */
+    display: grid;
+    grid-template-columns: 300px 300px;
+    grid-template-rows: repeat(3, 100px) auto;
+    column-gap: 24px;
+    justify-content: center;
+    align-content: start;
+}
+
+/* ---------- Search bar ---------- */
+#suggestions {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    background: #c62828;
+}
+
+#suggestions br {
+    display: none;
+}
+
+#searchName {
+    width: 320px;
+    max-width: 70vw;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 2px solid #8e1c1c;
+    border-radius: 6px;
+}
+
+#suggestions button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #fff;
+    color: #c62828;
+    border: 2px solid #8e1c1c;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---------- Main sprite ---------- */
+#sprite {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 300px;
+    height: 300px;
+    padding: 10px;
+    background: #ffd6d6;
+    border-radius: 10px;
+    image-rendering: pixelated;
+}
+
+/* ---------- Info box (three lines that join into one box) ---------- */
+#name,
+#id,
+#types {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 4px 16px;
+    background: #fff;
+    text-transform: capitalize;
+}
+
+#name {
+    grid-row: 1;
+    align-items: flex-end;
+    font-size: 32px;
+    font-weight: bold;
+    border-radius: 10px 10px 0 0;
+}
+
+#id {
+    grid-row: 2;
+    align-items: center;
+    font-size: 22px;
+    color: #666;
+}
+
+#types {
+    grid-row: 3;
+    align-items: flex-start;
+    font-size: 20px;
+    border-radius: 0 0 10px 10px;
+}
+
+/* hide the empty boxes before the first search */
+#name:empty,
+#id:empty,
+#types:empty {
+    display: none;
+}
+
+/* ---------- Evolution line ---------- */
+#evolutionChain {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+#evolutionChain > div {
+    width: 160px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#evolutionChain > div:hover {
+    background: #ffd6d6;
+}
+
+#evolutionChain img {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+/* your JS creates <name> elements for these labels */
+#evolutionChain name {
+    display: block;
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 660px) {
+    body {
+        grid-template-columns: minmax(0, 300px);
+        grid-template-rows: 300px auto auto auto auto;
+    }
+
+    #sprite  { grid-row: 1; width: 100%; object-fit: contain; }
+    #name    { grid-column: 1; grid-row: 2; margin-top: 16px; }
+    #id      { grid-column: 1; grid-row: 3; }
+    #types   { grid-column: 1; grid-row: 4; padding-bottom: 12px; }
+    #evolutionChain { grid-row: 5; }
+}

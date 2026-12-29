@@ -1,0 +1,135 @@
+/*
+DISCLAIMER
+THE CSS FILES, AND ONLY THE CSS FILES, IN THIS PROJECT (INCLUDING THIS ONE) ARE AI ASSISTED. 
+I DO NOT LIKE FRONTEND DEVELOPMENT. I DO NOT WANT TO WORK IN FRONTEND DEVELOPMENT.
+:)
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("style.css"); /* layout comes from your simple theme */
+
+body {
+    min-height: 100vh;
+    padding-top: 120px;
+    color: #0f380f;
+    font-family: "Press Start 2P", monospace;
+    background:
+        radial-gradient(circle, #ffffff14 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(160deg, #e3350d, #7a0c0c) fixed;
+}
+
+/* ---------- Pokédex top bar with lens and lights ---------- */
+#suggestions {
+    padding: 20px 16px;
+    background: linear-gradient(#f0452a, #c11f0c);
+    border-bottom: 6px solid #5c0a05;
+    box-shadow: 0 8px 20px #0007;
+}
+
+#suggestions::before {
+    content: "";
+    align-self: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    background: radial-gradient(circle at 35% 30%, #fff 8%, #5ad1ff 25%, #0662a8);
+    animation: glow 2s ease-in-out infinite;
+}
+
+#searchName,
+#suggestions button {
+    font-family: inherit;
+    font-size: 12px;
+    border: 3px solid #222;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 #222;
+}
+
+#searchName { background: #9bbc0f; color: #0f380f; min-width: 0; }
+#searchName::placeholder { color: #306230; }
+#suggestions button { background: #ffcb05; color: #222; }
+#suggestions button:active { transform: translateY(4px); box-shadow: none; }
+
+/* ---------- Sprite "hologram" ---------- */
+#sprite {
+    border: 10px solid #ddd;
+    border-radius: 16px 16px 16px 48px;
+    background:
+        repeating-linear-gradient(#0000 0 3px, #0000001a 3px 6px),
+        radial-gradient(circle, #e8ffd0, #8bac0f);
+    box-shadow: 0 0 0 4px #222, 0 14px 28px #0008;
+    animation: bob 2.4s ease-in-out infinite;
+}
+
+/* ---------- Green LCD info panel ---------- */
+#name, #id, #types {
+    background: #9bbc0f;
+    color: #0f380f;
+    border-left: 6px solid #222;
+    border-right: 6px solid #222;
+}
+
+#name  { font-size: 18px; border-top: 6px solid #222; padding-bottom: 12px; }
+#id    { font-size: 16px; }
+#types { font-size: 12px; border-bottom: 6px solid #222; padding-top: 12px; text-transform: uppercase; }
+
+/* ---------- Evolution cards ---------- */
+#evolutionChain { gap: 44px; margin-top: 40px; }
+
+#evolutionChain > div {
+    position: relative;
+    background: #fff;
+    border: 4px solid #222;
+    box-shadow: 0 6px 0 #222;
+    transition: transform .2s, box-shadow .2s;
+}
+
+#evolutionChain > div:hover {
+    background: #ffcb05;
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 0 16px 20px #0008;
+}
+
+#evolutionChain > div + div::before {
+    content: "▶";
+    position: absolute;
+    left: -36px;
+    top: 45%;
+    color: #ffcb05;
+    font-size: 20px;
+}
+
+#evolutionChain name { font-size: 10px; }
+
+/* ---------- Spinning Poké Ball in the corner ---------- */
+body::after {
+    content: "";
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 72px;
+    height: 72px;
+    border: 5px solid #222;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, #fff 0 8px, #222 9px 14px, transparent 15px),
+        linear-gradient(#e3350d 0 45%, #222 45% 55%, #fff 55%);
+    animation: spin 6s linear infinite;
+}
+
+@keyframes bob  { 50% { transform: translateY(-10px); } }
+@keyframes glow { 50% { box-shadow: 0 0 18px 6px #5ad1ff; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 660px) {
+    #evolutionChain { gap: 24px; }
+    #evolutionChain > div + div::before { display: none; }
+    body::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * , *::before, *::after { animation: none !important; transition: none !important; }
+}
