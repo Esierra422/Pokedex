@@ -1,8 +1,15 @@
+let evolutionContainer;
 //gets pokemon and their evolutions
-async function fetchPokemon(){
+async function fetchPokemon(name = null){
     try{
+
+        let searchName;
+        if (name != null){
+            searchName = name;
+        } else {
+            searchName = document.getElementById("searchName").value.toLowerCase();
+        }
         //get pokemon json file and print it out
-        const searchName = document.getElementById("searchName").value.toLowerCase();
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchName}`);
         const data = await response.json();
         console.log(data);
@@ -37,6 +44,7 @@ async function fetchPokemon(){
         //get evolutions
         let evolutions = await fetchEvolutions(data.id.toString());
         fetchEvolutionsHelper(evolutions);
+        evolutionContainer.innerHTML = "";
       }
 
     catch(error){
@@ -95,17 +103,50 @@ async function fetchEvolutions(ID){
 //makes api calls to get pokemon information using the list produced in fetchEvolution()
 async function fetchEvolutionsHelper(evoChain){
     try{
-        for (let i = 0; i < evoChain.length; i++){
-            //get pokemon json file and print it out
-            const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${evoChain[i].species_name}`);
-            const data = await response.json();
-            console.log(data);           
+        //1. create evolution elements in html
+        evolutionContainer = await document.getElementById("evolutionChain");
+
+        if (evoChain.length > 1){
+                    //2. make API calls to fetch pokemon data for each pokeDiv
+            for (let i = 0; i < evoChain.length; i++){
+                //get pokemon json file and print it out
+                const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${evoChain[i].species_name}`);
+                const data = await response.json();
+                console.log(data);   
+                
+                //display each pokemon on screen
+                const pokeDiv = document.createElement("div");
+
+                //sprite
+                const imgElement = document.createElement("img");
+                const sprite = data.sprites.front_default;
+                imgElement.src = sprite;
+                imgElement.style.display = "block";
+
+                //create name
+                const displayName = document.createElement("name");
+                displayName.textContent = data.name;
+
+                //append elements
+                pokeDiv.appendChild(imgElement);
+                pokeDiv.appendChild(displayName);
+
+                //append container to evolution chain
+                evolutionContainer.appendChild(pokeDiv);
+
+                console.log(`Fetched ${data.name}'s info.`);
+
+                pokeDiv.addEventListener("click", () => {
+                    fetchPokemon(data.name);
+                });
+            }
         }
     }
     catch(error){
         console.error(error);
     }
 }
+
 
 
 //parse the names.csv file and put names in one variable string. Then use parse() from '@vanillaes/csv' to convert it into an array of arrays.
