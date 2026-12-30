@@ -9,6 +9,3 @@ Data provided by the **PokeAPI** resource.
 **QueryJS** for search suggestions. 
 
 Deployed with **Github Pages**.
-
-# TODO
-- Make a random Pokemon generator button
